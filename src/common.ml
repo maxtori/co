@@ -37,6 +37,12 @@ module Store = Ezjs_idb.Store(Ezjs_idb.StringTr)(struct
     let of_js = avec_phase_of_jsoo
   end)
 
+class type widget = object
+  method show: unit meth
+  method hide: unit meth
+  method dispose: unit meth
+end
+
 let db = ref (Unsafe.obj [||] : Ezjs_idb.Types.iDBDatabase t)
 
 let suppression_personnage label f =
@@ -121,6 +127,6 @@ let fold f acc l cb =
   aux acc l
 
 let modal = let cs : _ constr = Unsafe.global##.bootstrap##._Modal in fun id ->
-  let md = new%js cs (string ("#" ^ id)) in
+  let md : widget t = new%js cs (string ("#" ^ id)) in
   ignore md##show;
   md

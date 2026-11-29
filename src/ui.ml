@@ -22,7 +22,7 @@ type edition = {
 
 type ecrasement = {
   perso: avec_label;
-  modal: Unsafe.any;
+  modal: widget t; [@ignore]
 } [@@deriving jsoo]
 
 let%data page : page = Chargement

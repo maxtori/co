@@ -58,6 +58,7 @@ and equipements : liste_equipements = ["arme", []; "armure", []; "autre", []]
 and voies : voies = []
 and hide_modal = "hide.bs.modal"
 and pieces : pieces option = None
+and [@noconv] modal_repos : widget t optdef = undefined
 
 let prepare app =
   let p = personnage_of_jsoo app##.p in
@@ -205,6 +206,23 @@ and vide_pieces app =
     app##.pieces := undefined;
     [%emit "perso" app (avec_label_to_jsoo {perso; label})]
   | _ -> ()
+
+and repos app =
+  let md = modal "repos-modal" in
+  app##.modal_repos_ := def md
+
+and repos_long app =
+  let perso = personnage_of_jsoo app##.p in
+  let label = to_string app##.lbl in
+  let des_de_recuperation = {
+    perso.des_de_recuperation with
+    courant = min (perso.des_de_recuperation.courant + 1) perso.des_de_recuperation.max  } in
+  let points_de_mana = { perso.points_de_mana with courant = perso.points_de_mana.max } in
+  let perso = { perso with des_de_recuperation; points_de_mana } in
+  let@ () = edition_personnage label perso in
+  Option.iter (fun md -> md##hide) @@ Optdef.to_option app##.modal_repos_;
+  [%emit "perso" app (avec_label_to_jsoo {perso; label})]
+
 
 [%%created fun app -> prepare app]
 

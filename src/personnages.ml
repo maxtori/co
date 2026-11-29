@@ -4,7 +4,7 @@ open Common
 
 type suppression = {
   perso: avec_label_et_phase;
-  modal: Unsafe.any;
+  modal: widget t; [@ignore]
 } [@@deriving jsoo]
 
 let%file _ = "./personnages.html"
@@ -35,7 +35,7 @@ and telecharge_personnage _app (label: string) (p: personnage) =
   Common.telecharge label s
 
 and copie_lien_personnage _app (label: string) (p: personnage) =
-  let b64 = personnage_to_b64 { p with image = None } in
+  let b64 = personnage_to_b64 { p with image = None; description = "" } in
   let origin = to_string Dom_html.window##.location##.origin in
   let pathname = to_string Dom_html.window##.location##.pathname in
   let pathname = match List.rev @@ String.split_on_char '/' pathname with

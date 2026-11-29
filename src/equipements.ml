@@ -120,7 +120,7 @@ and [@noconv] charge_custom_equipement app (ev: Dom_html.inputElement Dom.event 
   | Some target ->
     let kind = to_string target##.value in
     match kind with
-    | "arme_contact_custom" -> (Unsafe.coerce app)##.ajout_custom :=
+    | "arme_contact_custom" -> (Unsafe.coerce app)##.ajout_custom_ :=
         def @@ array [| Unsafe.inject (string ""); Unsafe.inject @@ equipement_to_jsoo (Arme {
           arme = [Contact {deux_mains=None}]; dommage=(1, `d6);
           prix=None; typ=`contondants; notes=None }) |]
