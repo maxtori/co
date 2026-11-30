@@ -44,7 +44,7 @@ let ouvre_db f =
   f ()
 
 let enregistre_worker () =
-  Option.iter (fun sw -> sw##register (string "sw.jw")) @@
+  Option.iter (fun sw -> sw##register (string "sw.js")) @@
   Optdef.to_option Unsafe.global##.navigator##.serviceWorker
 
 let backup app st =
