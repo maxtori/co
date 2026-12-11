@@ -99,26 +99,28 @@ let wavy_cadre i =
     | Some s -> s in
   string @@ Format.sprintf "clip-path:%s" s
 
-let creation_box_de id =
-  let cs = Unsafe.global##._DiceBox in
-  let options = object%js
-    val assetPath = string "assets/"
-    val origin = string "https://unpkg.com/@3d-dice/dice-box@1.1.3/dist/"
-    val container = string ("#" ^ id)
-    val scale = 18
-    val themeColor = string "#990000"
-  end in
-  new%js cs options
+module De = struct
+  let creation id =
+    let cs = Unsafe.global##._DiceBox in
+    let options = object%js
+      val assetPath = string "assets/"
+      val origin = string "https://unpkg.com/@3d-dice/dice-box@1.1.3/dist/"
+      val container = string ("#" ^ id)
+      val scale = 18
+      val themeColor = string "#990000"
+    end in
+    new%js cs options
 
-let lance_de id de n f =
-  let s = Format.sprintf "%d%s" n de in
-  let elt = Dom_html.getElementById id in
-  elt##.innerHTML := string "";
-  let box = creation_box_de id in
-  let@ () = Promise.jthen box##init in
-  let@ r = Promise.jthen (box##roll (string s)) in
-  let v = Array.fold_left (fun acc r -> acc + r##.value) 0 @@ to_array r in
-  f v
+  let lance id de n f =
+    let s = Format.sprintf "%d%s" n de in
+    let elt = Dom_html.getElementById id in
+    elt##.innerHTML := string "";
+    let box = creation id in
+    let@ () = Promise.jthen box##init in
+    let@ r = Promise.jthen (box##roll (string s)) in
+    let v = Array.fold_left (fun acc r -> acc + r##.value) 0 @@ to_array r in
+    f v
+end
 
 let fold f acc l cb =
   let rec aux acc = function

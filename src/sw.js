@@ -1,10 +1,10 @@
-const version = "1";
+const version = "2";
 const cache = `co-${version}`;
 
 const precache = [
   "./",
   "index.html",
-  "ui.bc.js",
+  "app.bc.js",
   "3ddice.js",
   "manifest.json",
   "assets/bs.css",

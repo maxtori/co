@@ -182,7 +182,7 @@ and lance_de app des =
   des##.resultat := undefined;
   let d = des_of_jsoo des in
   let de = de_str niveau d.de in
-  let@ r = lance_de "des-container" de d.nombre in
+  let@ r = De.lance "des-container" de d.nombre in
   des##.resultat := def r
 
 and edite app = match page_of_jsoo app##.page, Optdef.to_option [%ref app "edition"] with
